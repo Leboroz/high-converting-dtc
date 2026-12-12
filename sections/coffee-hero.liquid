@@ -1,0 +1,264 @@
+{% comment %}
+  Editorial hero for the coffee homepage.
+  - Split layout (image left/right, stacks on mobile)
+  - Serif display headline, sans subheadline, primary + secondary CTA
+  - Social proof badge and a lazy-loaded hero image with explicit aspect ratio
+  - Graceful SVG placeholder when no image is assigned
+{% endcomment %}
+
+{%- assign heading = section.settings.hero_heading | default: "Freshly roasted, shipped within 48 hours." -%}
+{%- assign subhead = section.settings.hero_subhead | default: "Specialty-grade beans, direct-trade sourced and roasted to order for home baristas who value clarity and craft." -%}
+{%- assign primary_label = section.settings.hero_primary_cta_label | default: "Shop Single Origins" -%}
+{%- assign primary_link = section.settings.hero_primary_cta_link | default: "/collections/all" -%}
+{%- assign secondary_label = section.settings.hero_secondary_cta_label | default: "Build a Subscription" -%}
+{%- assign secondary_link = section.settings.hero_secondary_cta_link | default: "/pages/subscription" -%}
+{%- assign social_proof = section.settings.hero_social_proof | default: "4.9★ from 2,400+ home baristas" -%}
+{%- assign image_position = section.settings.hero_image_position | default: "right" -%}
+{%- assign color_scheme = section.settings.hero_color_scheme | default: "light" -%}
+
+<section class="coffee-hero coffee-hero--{{ color_scheme }} coffee-hero--image-{{ image_position }} section--large" aria-labelledby="coffee-hero-heading">
+  <div class="coffee-hero__inner">
+    <div class="coffee-hero__copy">
+      <p class="coffee-hero__badge font-sans">{{ social_proof }}</p>
+      <h1 id="coffee-hero-heading" class="coffee-hero__heading font-serif">
+        {{ heading }}
+      </h1>
+      <p class="coffee-hero__subhead font-sans">{{ subhead }}</p>
+      <div class="coffee-hero__ctas">
+        <a href="{{ primary_link }}" class="btn btn--primary">{{ primary_label }}</a>
+        <a href="{{ secondary_link }}" class="btn btn--outline">{{ secondary_label }}</a>
+      </div>
+    </div>
+
+    <div class="coffee-hero__media">
+      {%- if section.settings.hero_image -%}
+        {% render 'image',
+          image: section.settings.hero_image,
+          class: 'coffee-hero__image',
+          width: 1200,
+          height: 800,
+          crop: 'center'
+        %}
+      {%- else -%}
+        <div class="coffee-hero__placeholder" aria-hidden="true">
+          <svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Coffee placeholder">
+            <rect width="600" height="400" fill="#EFECE6" />
+            <circle cx="300" cy="160" r="90" fill="#D8CEBF" />
+            <path d="M 210 250 Q 300 340 390 250" fill="none" stroke="#B85D19" stroke-width="14" stroke-linecap="round" />
+            <rect x="270" y="220" width="60" height="40" rx="4" fill="#C9B9A3" />
+          </svg>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+.coffee-hero {
+  --copy-width: min(48ch, 100%);
+}
+.coffee-hero__inner {
+  grid-column: 2;
+  display: grid;
+  gap: 48px;
+  align-items: center;
+  grid-template-columns: 1fr;
+}
+.coffee-hero--dark {
+  background-color: var(--color-brand-dark);
+}
+.coffee-hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 0 0 16px;
+  padding: 0 0 0 22px;
+  position: relative;
+}
+.coffee-hero__badge::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-brand-cta);
+}
+.coffee-hero__heading {
+  font-size: clamp(2.25rem, 1.75rem + 3vw, 4rem);
+  line-height: 1.05;
+  margin: 0 0 16px;
+  color: var(--color-brand-dark);
+}
+.coffee-hero--dark .coffee-hero__heading,
+.coffee-hero--dark .coffee-hero__subhead {
+  color: #FFFFFF;
+}
+.coffee-hero__subhead {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin: 0 0 24px;
+  max-width: 48ch;
+  color: rgba(20, 17, 15, 0.75);
+}
+.coffee-hero--dark .coffee-hero__subhead {
+  color: rgba(255, 255, 255, 0.85);
+}
+.coffee-hero__ctas {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+.coffee-hero__ctas .btn {
+  width: 100%;
+  justify-content: center;
+}
+.coffee-hero__media {
+  position: relative;
+  width: 100%;
+}
+.coffee-hero__image {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 24px 40px -12px rgba(20, 17, 15, 0.18);
+}
+.coffee-hero__image > img {
+  border-radius: 24px;
+}
+.coffee-hero__placeholder {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  background-color: var(--color-brand-light-alt);
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(20, 17, 15, 0.35);
+  font-size: 0.9rem;
+}
+.coffee-hero__placeholder svg {
+  width: 42%;
+  height: auto;
+  opacity: 0.55;
+}
+
+/* Asymmetric desktop split */
+@media (min-width: 768px) {
+  .coffee-hero__inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+  }
+  .coffee-hero__ctas {
+    flex-direction: row;
+    align-items: center;
+  }
+  .coffee-hero__ctas .btn {
+    width: auto;
+  }
+  .coffee-hero--image-right .coffee-hero__inner {
+    grid-template-areas: "copy media";
+  }
+  .coffee-hero--image-left .coffee-hero__inner {
+    grid-template-areas: "media copy";
+  }
+  .coffee-hero--image-right .coffee-hero__copy { grid-area: copy; }
+  .coffee-hero--image-right .coffee-hero__media { grid-area: media; }
+  .coffee-hero--image-left .coffee-hero__copy { grid-area: copy; }
+  .coffee-hero--image-left .coffee-hero__media { grid-area: media; }
+}
+{% endstylesheet %}
+
+{% javascript %}
+(function () {
+  // No JS required: CSS-only split layout. Reserved for future enhancements.
+})();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "t:sections.coffee-hero.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "hero_heading",
+      "label": "t:sections.coffee-hero.settings.heading.label",
+      "default": "Freshly roasted, shipped within 48 hours."
+    },
+    {
+      "type": "text",
+      "id": "hero_subhead",
+      "label": "t:sections.coffee-hero.settings.subhead.label",
+      "default": "Specialty-grade beans, direct-trade sourced and roasted to order for home baristas who value clarity and craft."
+    },
+    {
+      "type": "text",
+      "id": "hero_primary_cta_label",
+      "label": "t:sections.coffee-hero.settings.primary_cta_label.label",
+      "default": "Shop Single Origins"
+    },
+    {
+      "type": "url",
+      "id": "hero_primary_cta_link",
+      "label": "t:sections.coffee-hero.settings.primary_cta_link.label"
+    },
+    {
+      "type": "text",
+      "id": "hero_secondary_cta_label",
+      "label": "t:sections.coffee-hero.settings.secondary_cta_label.label",
+      "default": "Build a Subscription"
+    },
+    {
+      "type": "url",
+      "id": "hero_secondary_cta_link",
+      "label": "t:sections.coffee-hero.settings.secondary_cta_link.label"
+    },
+    {
+      "type": "text",
+      "id": "hero_social_proof",
+      "label": "t:sections.coffee-hero.settings.social_proof.label",
+      "default": "4.9★ from 2,400+ home baristas"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "t:sections.coffee-hero.settings.image.label"
+    },
+    {
+      "type": "select",
+      "id": "hero_image_position",
+      "label": "t:sections.coffee-hero.settings.image_position.label",
+      "options": [
+        { "value": "right", "label": "Right" },
+        { "value": "left", "label": "Left" }
+      ],
+      "default": "right"
+    },
+    {
+      "type": "select",
+      "id": "hero_color_scheme",
+      "label": "t:sections.coffee-hero.settings.color_scheme.label",
+      "options": [
+        { "value": "light", "label": "Light (oat background)" },
+        { "value": "dark", "label": "Dark (espresso background)" }
+      ],
+      "default": "light"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Coffee Hero",
+      "category": "Coffee homepage"
+    }
+  ]
+}
+{% endschema %}

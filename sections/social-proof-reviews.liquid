@@ -1,0 +1,338 @@
+{% comment %}
+  Customer reviews & press proof.
+  Press logo strip (grayscale, color on hover) plus verified buyer review
+  cards mentioning specific beans and brew methods.
+{% endcomment %}
+
+{%- assign heading = section.settings.social_proof_heading | default: "Loved by home baristas" -%}
+{%- assign press_heading = section.settings.press_heading | default: "As seen in" -%}
+
+<section class="social-proof section--large" aria-labelledby="social-proof-heading">
+  {%- if press_heading or section.blocks.size -%}
+    <div class="section-header section-header--edge">
+      <h2 id="social-proof-heading" class="section-header__title font-serif section-header__title--dark">{{ heading }}</h2>
+    </div>
+  {%- endif -%}
+
+  {%- if press_heading -%}
+    <p class="press-heading font-sans" style="text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.8rem; font-weight: 700; color: var(--color-brand-cta); margin: 0 0 16px;">{{ press_heading }}</p>
+  {%- endif -%}
+
+  <div class="press-strip" aria-label="Press mentions">
+    {%- for block in section.blocks -%}
+      {%- if block.type == "press" -%}
+        {%- assign logo = block.settings.logo_image -%}
+        {%- assign alt = block.settings.logo_alt | default: "Press" -%}
+        <a href="#" class="press-logo" aria-label="{{ alt }}" style="--logo-fallback: {{ block.settings.logo_alt | default: "P" | slice: 0 }};">
+          {%- if logo -%}
+            {% render 'image', image: logo, class: 'press-logo__img', width: 120, height: 60, crop: 'center' %}
+          {%- else -%}
+            <span class="press-logo__placeholder" aria-hidden="true">{{ alt | slice: 0 }}</span>
+          {%- endif -%}
+        </a>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+
+  <div class="reviews-grid">
+    {%- for block in section.blocks -%}
+      {%- if block.type == "review" -%}
+        {%- assign author = block.settings.author | default: "Alex R." -%}
+        {%- assign location = block.settings.location | default: "Portland, OR" -%}
+        {%- assign rating = block.settings.rating | default: 5 -%}
+        {%- assign text = block.settings.text | default: "" -%}
+        {%- assign bean = block.settings.bean | default: "" -%}
+        {%- assign brew = block.settings.brew | default: "" -%}
+        {%- assign avatar = block.settings.avatar -%}
+        <article class="review-card">
+          <div class="review-card__header">
+            {%- if avatar -%}
+              {% render 'image', image: avatar, class: 'review-card__avatar', width: 40, height: 40, crop: 'center' %}
+            {%- else -%}
+              <span class="review-card__avatar-fallback" aria-hidden="true">{{ author | slice: 0 }}</span>
+            {%- endif -%}
+            <div class="review-card__byline">
+              <span class="review-card__author font-serif">{{ author }}</span>
+              <span class="review-card__location font-sans">{{ location }}</span>
+            </div>
+            <div class="review-card__rating stars" aria-label="Rated {{ rating }} out of 5 stars">
+              {%- for star in (1..5) -%}
+                <svg class="star{% if star <= rating %}--filled{% else %}--empty{% endif %}" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+              {%- endfor -%}
+            </div>
+          </div>
+          {%- if text -%}
+            <p class="review-card__text font-sans">{{ text }}</p>
+          {%- endif -%}
+          <div class="review-card__meta">
+            {%- if bean -%}
+              <span class="pill review-card__bean">{{ bean }}</span>
+            {%- endif -%}
+            {%- if brew -%}
+              <span class="pill review-card__brew">{{ brew }}</span>
+            {%- endif -%}
+          </div>
+        </article>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.social-proof {
+  color: var(--color-brand-dark);
+}
+.press-strip {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: center;
+  margin: 24px 0 40px;
+  opacity: 0.55;
+  transition: opacity 0.2s ease;
+}
+.social-proof:hover .press-strip {
+  opacity: 0.9;
+}
+.press-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  filter: grayscale(100%);
+  transition: filter 0.25s ease, transform 0.15s ease;
+  text-decoration: none;
+}
+.press-logo:hover {
+  filter: grayscale(0%);
+  transform: translateY(-2px);
+}
+.press-logo__img {
+  width: auto;
+  height: 44px;
+  display: block;
+}
+.press-logo__placeholder {
+  width: 72px;
+  height: 44px;
+  border-radius: 8px;
+  background-color: var(--color-brand-light-alt);
+  color: rgba(20, 17, 15, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.25rem;
+  font-family: var(--font-display--family);
+}
+
+.reviews-grid {
+  grid-column: 2;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(1, 1fr);
+}
+.review-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  border-radius: 20px;
+  border: 1px solid rgba(20, 17, 15, 0.08);
+  background-color: var(--color-background);
+}
+.review-card__header {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.review-card__avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.review-card__avatar-fallback {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--color-brand-light-alt);
+  color: rgba(20, 17, 15, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1rem;
+  flex-shrink: 0;
+  font-family: var(--font-display--family);
+}
+.review-card__byline {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+.review-card__author {
+  font-size: 0.95rem;
+  color: var(--color-brand-dark);
+}
+.review-card__location {
+  font-size: 0.8rem;
+  color: rgba(20, 17, 15, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.review-card__rating {
+  margin-left: auto;
+  align-self: center;
+}
+.stars {
+  display: inline-flex;
+  gap: 4px;
+}
+.star {
+  width: 18px;
+  height: 18px;
+}
+.star--filled { fill: var(--color-brand-cta); }
+.star--empty { fill: rgba(20, 17, 15, 0.18); }
+.review-card__text {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0;
+  color: rgba(20, 17, 15, 0.75);
+}
+.review-card__meta {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+.review-card__bean,
+.review-card__brew {
+  font-size: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .reviews-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .reviews-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+{% endstylesheet %}
+
+{% javascript %}
+(function () {
+  // Presentational only; no JS required.
+})();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "t:sections.social-proof-reviews.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "social_proof_heading",
+      "label": "t:sections.social-proof-reviews.settings.heading.label",
+      "default": "Loved by home baristas"
+    },
+    {
+      "type": "text",
+      "id": "press_heading",
+      "label": "t:sections.social-proof-reviews.settings.press_heading.label",
+      "default": "As seen in"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "press",
+      "name": "t:sections.social-proof-reviews.blocks.press.name",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo_image",
+          "label": "t:sections.social-proof-reviews.blocks.press.settings.logo_image.label"
+        },
+        {
+          "type": "text",
+          "id": "logo_alt",
+          "label": "t:sections.social-proof-reviews.blocks.press.settings.logo_alt.label",
+          "default": "Press"
+        }
+      ]
+    },
+    {
+      "type": "review",
+      "name": "t:sections.social-proof-reviews.blocks.review.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "author",
+          "label": "t:sections.social-proof-reviews.blocks.review.settings.author.label",
+          "default": "Alex R."
+        },
+        {
+          "type": "text",
+          "id": "location",
+          "label": "t:sections.social-proof-reviews.blocks.review.settings.location.label",
+          "default": "Portland, OR"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "t:sections.social-proof-reviews.blocks.review.settings.rating.label",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.social-proof-reviews.blocks.review.settings.text.label",
+          "default": "<p>The Ethiopia Yirgacheffe is incredible in my V60 — bright citrus and a clean finish.</p>"
+        },
+        {
+          "type": "text",
+          "id": "bean",
+          "label": "t:sections.social-proof-reviews.blocks.review.settings.bean.label",
+          "default": "Ethiopia Yirgacheffe"
+        },
+        {
+          "type": "text",
+          "id": "brew",
+          "label": "t:sections.social-proof-reviews.blocks.review.settings.brew.label",
+          "default": "Pour Over"
+        },
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "t:sections.social-proof-reviews.blocks.review.settings.avatar.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Social Proof & Reviews",
+      "category": "Coffee homepage",
+      "blocks": [
+        { "type": "press", "settings": { "logo_alt": "Press" } },
+        { "type": "press", "settings": { "logo_alt": "Press" } },
+        { "type": "press", "settings": { "logo_alt": "Press" } },
+        { "type": "review", "settings": { "author": "Alex R.", "location": "Portland, OR", "rating": 5, "text": "<p>The Ethiopia Yirgacheffe is incredible in my V60 — bright citrus and a clean finish.</p>", "bean": "Ethiopia Yirgacheffe", "brew": "Pour Over" } },
+        { "type": "review", "settings": { "author": "Jamie K.", "location": "Seattle, WA", "rating": 5, "text": "<p>Best espresso blend I've used at home. Rich, syrupy, and consistent every shot.</p>", "bean": "Espresso Blend", "brew": "Espresso" } },
+        { "type": "review", "settings": { "author": "Taylor M.", "location": "Austin, TX", "rating": 5, "text": "<p>Cold brew subscription is a game changer. Smooth, low acid, never bitter.</p>", "bean": "Cold Brew Blend", "brew": "Cold Brew" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

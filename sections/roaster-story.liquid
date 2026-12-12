@@ -1,0 +1,201 @@
+{% comment %}
+  Brand story & sourcing transparency.
+  Split image-and-text editorial section with editable heading, body copy,
+  image position and color scheme (light oat or dark espresso).
+{% endcomment %}
+
+{%- assign heading = section.settings.story_heading | default: "Roasted with intention, sourced with care." -%}
+{%- assign subhead = section.settings.story_subhead | default: "Vespera Roasters is a craft-obsessed specialty coffee roaster built for people who care about what's in their cup." -%}
+{%- assign body = section.settings.story_body | default: "We travel to origin to build direct relationships with farmers, paying well above commodity prices for specialty-grade lots (86+ SCA). Each coffee is roasted in small batches on a vintage Probat, profiled to highlight the terroir of its farm, and shipped within 48 hours of roasting — so you taste the bean, not the shelf.\n\nEvery bag supports direct-trade partnerships, compostable packaging, and a pause-anytime subscription that fits your ritual." -%}
+{%- assign image_position = section.settings.story_image_position | default: "right" -%}
+{%- assign color_scheme = section.settings.story_color_scheme | default: "light" -%}
+{%- assign button_label = section.settings.story_button_label | default: "Read our sourcing report" -%}
+{%- assign button_link = section.settings.story_button_link | default: "/pages/sourcing" -%}
+
+<section class="roaster-story roaster-story--{{ color_scheme }} roaster-story--image-{{ image_position }} section--large" aria-labelledby="roaster-story-heading">
+  <div class="roaster-story__wrap roaster-story__wrap--{{ image_position }}">
+    <div class="roaster-story__copy">
+      <div class="section-header section-header--edge">
+        <h2 id="roaster-story-heading" class="section-header__title font-serif">{{ heading }}</h2>
+        {%- if subhead -%}
+          <p class="section-header__desc">{{ subhead }}</p>
+        {%- endif -%}
+      </div>
+      <div class="roaster-story__body font-sans">{{ body }}</div>
+      {%- if button_link -%}
+        <a href="{{ button_link }}" class="btn btn--primary roaster-story__cta">{{ button_label }}</a>
+      {%- endif -%}
+    </div>
+
+    <div class="roaster-story__media">
+      {%- if section.settings.story_image -%}
+        {% render 'image',
+          image: section.settings.story_image,
+          class: 'roaster-story__image',
+          width: 900,
+          height: 700,
+          crop: 'center'
+        %}
+      {%- else -%}
+        <div class="roaster-story__placeholder" aria-hidden="true">
+          <svg viewBox="0 0 600 700" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Roaster placeholder">
+            <rect width="600" height="700" fill="#EFECE6" />
+            <path d="M 100 140 Q 300 220 500 140 T 100 140" fill="none" stroke="#B85D19" stroke-width="14" stroke-linecap="round" />
+            <rect x="240" y="300" width="120" height="240" rx="12" fill="#D8CEBF" />
+            <circle cx="300" cy="600" r="40" fill="#C9B9A3" />
+          </svg>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+.roaster-story {
+  color: var(--color-brand-dark);
+}
+.roaster-story--dark {
+  color: #FFFFFF;
+  background-color: var(--color-brand-dark);
+}
+.roaster-story--dark .section-header__title { color: #FFFFFF; }
+.roaster-story--dark .section-header__desc,
+.roaster-story--dark .roaster-story__body { color: rgba(255,255,255,0.85); }
+
+.roaster-story__wrap {
+  grid-column: 2;
+  display: grid;
+  gap: 40px;
+  grid-template-columns: 1fr;
+  align-items: center;
+}
+.roaster-story__copy {
+  grid-column: 2;
+}
+.roaster-story__media {
+  width: 100%;
+  border-radius: 28px;
+  overflow: hidden;
+  background-color: var(--color-brand-light-alt);
+}
+.roaster-story__image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.roaster-story__placeholder {
+  width: 100%;
+  aspect-ratio: 6 / 7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(20, 17, 15, 0.35);
+}
+.roaster-story__placeholder svg {
+  width: 42%;
+  height: auto;
+  opacity: 0.5;
+}
+.roaster-story__body {
+  font-size: 1rem;
+  line-height: 1.7;
+  margin: 16px 0 24px;
+  color: rgba(20, 17, 15, 0.8);
+}
+.roaster-story--dark .roaster-story__body { color: rgba(255,255,255,0.8); }
+.roaster-story__cta {
+  width: auto;
+}
+
+@media (min-width: 768px) {
+  .roaster-story__wrap {
+    grid-template-columns: 1fr 560px;
+  }
+  .roaster-story__wrap.roaster-story__wrap--image-left .roaster-story__media {
+    grid-column: 1;
+  }
+  .roaster-story__wrap.roaster-story__wrap--image-left .roaster-story__copy {
+    grid-column: 2;
+  }
+  .roaster-story__wrap.roaster-story__wrap--image-right .roaster-story__media {
+    grid-column: 2;
+  }
+  .roaster-story__wrap.roaster-story__wrap--image-right .roaster-story__copy {
+    grid-column: 1;
+  }
+}
+{% endstylesheet %}
+
+{% javascript %}
+(function () {
+  // Presentational only; no JS required.
+})();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "t:sections.roaster-story.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "story_heading",
+      "label": "t:sections.roaster-story.settings.heading.label",
+      "default": "Roasted with intention, sourced with care."
+    },
+    {
+      "type": "text",
+      "id": "story_subhead",
+      "label": "t:sections.roaster-story.settings.subhead.label",
+      "default": "Vespera Roasters is a craft-obsessed specialty coffee roaster built for people who care about what's in their cup."
+    },
+    {
+      "type": "richtext",
+      "id": "story_body",
+      "label": "t:sections.roaster-story.settings.body.label",
+      "default": "<p>We travel to origin to build direct relationships with farmers, paying well above commodity prices for specialty-grade lots (86+ SCA). Each coffee is roasted in small batches on a vintage Probat, profiled to highlight the terroir of its farm, and shipped within 48 hours of roasting — so you taste the bean, not the shelf.</p><p>Every bag supports direct-trade partnerships, compostable packaging, and a pause-anytime subscription that fits your ritual.</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "story_image",
+      "label": "t:sections.roaster-story.settings.image.label"
+    },
+    {
+      "type": "select",
+      "id": "story_image_position",
+      "label": "t:sections.roaster-story.settings.image_position.label",
+      "options": [
+        { "value": "right", "label": "Right" },
+        { "value": "left", "label": "Left" }
+      ],
+      "default": "right"
+    },
+    {
+      "type": "text",
+      "id": "story_button_label",
+      "label": "t:sections.roaster-story.settings.button_label.label",
+      "default": "Read our sourcing report"
+    },
+    {
+      "type": "url",
+      "id": "story_button_link",
+      "label": "t:sections.roaster-story.settings.button_link.label"
+    },
+    {
+      "type": "select",
+      "id": "story_color_scheme",
+      "label": "t:sections.roaster-story.settings.color_scheme.label",
+      "options": [
+        { "value": "light", "label": "Light (oat background)" },
+        { "value": "dark", "label": "Dark (espresso background)" }
+      ],
+      "default": "light"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Roaster Story",
+      "category": "Coffee homepage"
+    }
+  ]
+}
+{% endschema %}

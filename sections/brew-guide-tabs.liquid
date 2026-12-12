@@ -1,0 +1,340 @@
+{% comment %}
+  Interactive brew guide / flavor finder.
+  Zero-dependency tabbed interface (vanilla JS, ARIA) that lets shoppers
+  explore beans by brew method with ratio tips and a product link.
+{% endcomment %}
+
+{%- assign heading = section.settings.brew_guide_heading | default: "Brew Guides" -%}
+
+<section class="brew-guide section--large" aria-labelledby="brew-guide-heading">
+  <div class="section-header section-header--edge">
+    <h2 id="brew-guide-heading" class="section-header__title font-serif section-header__title--dark">{{ heading }}</h2>
+  </div>
+
+  <div class="brew-guide__wrap" id="brew-guide-{{ section.id }}" data-section-id="{{ section.id }}">
+    <div class="brew-guide__tabs" role="tablist" aria-label="Brew methods">
+      {%- for block in section.blocks -%}
+        {%- assign active = forloop.first -%}
+        {%- assign tab_cls = "brew-guide__tab" -%}
+        {%- if active -%}{%- assign tab_cls = tab_cls | append: " brew-guide__tab--active" -%}{%- endif -%}
+        <button
+          class="{{ tab_cls }}"
+          role="tab"
+          aria-selected="{{ active }}"
+          aria-controls="brew-panel-{{ section.id }}-{{ forloop.index }}"
+          id="brew-tab-{{ section.id }}-{{ forloop.index }}"
+          type="button"
+          data-target="brew-panel-{{ section.id }}-{{ forloop.index }}"
+        >
+          {{ block.settings.title | default: "Brew method" }}
+        </button>
+      {%- endfor -%}
+    </div>
+
+    <div class="brew-guide__panels">
+      {%- for block in section.blocks -%}
+        {%- assign active = forloop.first -%}
+        {%- assign panel_cls = "brew-guide__panel" -%}
+        {%- if active -%}{%- assign panel_cls = panel_cls | append: " brew-guide__panel--active" -%}{%- endif -%}
+        {%- assign product = block.settings.featured_product -%}
+        {%- assign cta_label = block.settings.cta_label | default: "Shop beans" -%}
+        {%- assign cta_link = "/collections/all" -%}
+        {%- if product -%}
+          {%- assign cta_link = product.url -%}
+        {%- endif -%}
+        <div
+          id="brew-panel-{{ section.id }}-{{ forloop.index }}"
+          role="tabpanel"
+          aria-labelledby="brew-tab-{{ section.id }}-{{ forloop.index }}"
+          class="{{ panel_cls }}"
+          {%- unless active %}hidden{% endunless %}
+        >
+          <div class="brew-guide__panel-inner">
+            <div class="brew-guide__content">
+              <p class="brew-guide__ratio font-serif">{{ block.settings.ratio | default: "1:16" }}</p>
+              <p class="brew-guide__time font-sans">{{ block.settings.time | default: "2:30–3:30 min" }}</p>
+              <div class="brew-guide__desc font-sans">{{ block.settings.description | default: "" }}</div>
+              {%- if product -%}
+                <a href="{{ product.url }}" class="btn btn--primary brew-guide__cta">{{ cta_label }}</a>
+              {%- else -%}
+                <a href="{{ cta_link }}" class="btn btn--primary brew-guide__cta">{{ cta_label }}</a>
+              {%- endif -%}
+            </div>
+            <div class="brew-guide__media">
+              {%- if product and product.featured_image -%}
+                {% render 'image',
+                  image: product.featured_image,
+                  class: 'brew-guide__image',
+                  width: 500,
+                  height: 500,
+                  crop: 'center'
+                %}
+              {%- else -%}
+                <div class="brew-guide__placeholder" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 1h18v22H3V1z"></path><path d="M19 3h2v2h-2V3z"></path><circle cx="12" cy="13" r="3"></circle></svg>
+                </div>
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+.brew-guide__wrap {
+  grid-column: 2;
+  display: grid;
+  gap: 32px;
+  grid-template-columns: 1fr;
+}
+.brew-guide__tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid rgba(20, 17, 15, 0.12);
+  margin-bottom: 4px;
+}
+.brew-guide__tab {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 10px 16px;
+  font-family: var(--font-primary--family);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: rgba(20, 17, 15, 0.6);
+  border-bottom: 2px solid transparent;
+}
+.brew-guide__tab:hover,
+.brew-guide__tab:focus-visible {
+  color: var(--color-brand-dark);
+  outline: none;
+}
+.brew-guide__tab--active {
+  color: var(--color-brand-dark);
+  border-bottom-color: var(--color-brand-cta);
+}
+.brew-guide__panels {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: 1fr;
+}
+.brew-guide__panel {
+  display: none;
+  grid-column: 2;
+}
+.brew-guide__panel--active {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.brew-guide__ratio {
+  font-size: 1.5rem;
+  line-height: 1.1;
+  margin: 0 0 4px;
+  color: var(--color-brand-dark);
+}
+.brew-guide__time {
+  font-size: 0.85rem;
+  margin: 0 0 14px;
+  color: rgba(20, 17, 15, 0.6);
+}
+.brew-guide__desc {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0 0 18px;
+  color: rgba(20, 17, 15, 0.75);
+}
+.brew-guide__cta {
+  width: auto;
+}
+.brew-guide__media {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  background-color: var(--color-brand-light-alt);
+}
+.brew-guide__image {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+.brew-guide__placeholder {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(20, 17, 15, 0.3);
+}
+.brew-guide__placeholder svg {
+  width: 30px;
+  height: 30px;
+  opacity: 0.5;
+}
+
+@media (min-width: 768px) {
+  .brew-guide__wrap {
+    grid-template-columns: 1fr 1fr;
+  }
+  .brew-guide__panels {
+    grid-column: 1 / -1;
+  }
+  .brew-guide__panel--active {
+    grid-template-columns: 1fr 420px;
+    gap: 40px;
+  }
+  .brew-guide__tabs {
+    border-bottom: none;
+    margin-bottom: 0;
+  }
+  .brew-guide__tab {
+    border-bottom: none;
+  }
+  .brew-guide__panel {
+    grid-column: 2;
+  }
+  .brew-guide__panel--active {
+    grid-column: 2;
+  }
+}
+{% endstylesheet %}
+
+{% javascript %}
+(function () {
+  'use strict';
+
+  var wrap = document.querySelector('[data-section-id]');
+  if (!wrap) return;
+
+  var tablist = wrap.querySelector('[role="tablist"]');
+  var tabs = tablist ? tablist.querySelectorAll('[role="tab"]') : [];
+  var panels = wrap.querySelectorAll('[role="tabpanel"]');
+
+  function showTab(index) {
+    tabs.forEach(function (tab, i) {
+      var active = i === index;
+      tab.setAttribute('aria-selected', active);
+      tab.classList.toggle('brew-guide__tab--active', active);
+      tab.tabIndex = active ? 0 : -1;
+    });
+    panels.forEach(function (panel, i) {
+      var active = i === index;
+      panel.toggleAttribute('hidden', !active);
+      if (active) panel.removeAttribute('hidden');
+    });
+  }
+
+  var activeIndex = 0;
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () {
+      activeIndex = i;
+      showTab(i);
+    });
+    tab.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        activeIndex = (activeIndex + 1) % tabs.length;
+        tabs[activeIndex].focus();
+        showTab(activeIndex);
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        activeIndex = (activeIndex - 1 + tabs.length) % tabs.length;
+        tabs[activeIndex].focus();
+        showTab(activeIndex);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        activeIndex = 0;
+        tabs[0].focus();
+        showTab(0);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        activeIndex = tabs.length - 1;
+        tabs[tabs.length - 1].focus();
+        showTab(tabs.length - 1);
+      }
+    });
+  });
+
+  showTab(0);
+})();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "t:sections.brew-guide-tabs.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "brew_guide_heading",
+      "label": "t:sections.brew-guide-tabs.settings.heading.label",
+      "default": "Brew Guides"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "brew_method",
+      "name": "t:sections.brew-guide-tabs.blocks.brew_method.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.brew-guide-tabs.blocks.brew_method.settings.title.label",
+          "default": "Pour Over"
+        },
+        {
+          "type": "text",
+          "id": "method",
+          "label": "Method handle (used for tab IDs)",
+          "default": "pour-over"
+        },
+        {
+          "type": "text",
+          "id": "ratio",
+          "label": "t:sections.brew-guide-tabs.blocks.brew_method.settings.ratio.label",
+          "default": "1:16"
+        },
+        {
+          "type": "text",
+          "id": "time",
+          "label": "t:sections.brew-guide-tabs.blocks.brew_method.settings.time.label",
+          "default": "2:30–3:30 min"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "t:sections.brew-guide-tabs.blocks.brew_method.settings.description.label",
+          "default": "<p>A clean, bright cup that highlights acidity and clarity. Best with light to medium roasts.</p>"
+        },
+        {
+          "type": "product",
+          "id": "featured_product",
+          "label": "t:sections.brew-guide-tabs.blocks.brew_method.settings.featured_product.label"
+        },
+        {
+          "type": "text",
+          "id": "cta_label",
+          "label": "t:sections.brew-guide-tabs.blocks.brew_method.settings.cta_label.label",
+          "default": "Shop beans"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brew Guide Tabs",
+      "category": "Coffee homepage",
+      "blocks": [
+        { "type": "brew_method", "settings": { "title": "Pour Over", "method": "pour-over", "ratio": "1:16", "time": "2:30–3:30 min", "description": "<p>A clean, bright cup that highlights acidity and clarity. Best with light to medium roasts.</p>", "cta_label": "Shop pour-over beans" } },
+        { "type": "brew_method", "settings": { "title": "Espresso", "method": "espresso", "ratio": "1:2", "time": "25–30 sec", "description": "<p>Syrupy body and intense flavor. Use our dark or espresso blend for best results.</p>", "cta_label": "Shop espresso beans" } },
+        { "type": "brew_method", "settings": { "title": "French Press", "method": "french-press", "ratio": "1:15", "time": "4:00 min", "description": "<p>Full immersion for a heavy, velvety body. Great with medium to dark roasts.</p>", "cta_label": "Shop French press beans" } },
+        { "type": "brew_method", "settings": { "title": "Cold Brew", "method": "cold-brew", "ratio": "1:8", "time": "12–18 hrs", "description": "<p>Slow-steeped, low acidity and naturally sweet. Perfect over ice.</p>", "cta_label": "Shop cold brew beans" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

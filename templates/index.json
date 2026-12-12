@@ -1,20 +1,46 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
-    "main": {
-      "type": "hello-world",
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "settings": {}
+    },
+    "coffee-hero": {
+      "type": "coffee-hero",
+      "settings": {}
+    },
+    "roast-pillars": {
+      "type": "roast-pillars",
+      "settings": {}
+    },
+    "featured-roasts": {
+      "type": "featured-roasts",
+      "settings": {}
+    },
+    "brew-guide-tabs": {
+      "type": "brew-guide-tabs",
+      "settings": {}
+    },
+    "coffee-subscription": {
+      "type": "coffee-subscription",
+      "settings": {}
+    },
+    "social-proof-reviews": {
+      "type": "social-proof-reviews",
+      "settings": {}
+    },
+    "roaster-story": {
+      "type": "roaster-story",
       "settings": {}
     }
   },
   "order": [
-    "main"
+    "announcement-bar",
+    "coffee-hero",
+    "roast-pillars",
+    "featured-roasts",
+    "brew-guide-tabs",
+    "coffee-subscription",
+    "social-proof-reviews",
+    "roaster-story"
   ]
 }

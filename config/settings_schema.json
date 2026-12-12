@@ -20,6 +20,12 @@
         "default": "work_sans_n4",
         "label": "t:general.primary"
       },
+      {
+        "type": "font_picker",
+        "id": "type_display_font",
+        "default": "source_serif_4_n4",
+        "label": "t:general.display"
+      }
     ]
   },
   {
@@ -77,6 +83,29 @@
         "unit": "px",
         "label": "t:labels.input_corner_radius",
         "default": 4
+      }
+    ]
+  },
+  {
+    "name": "t:general.coffee_brand",
+    "settings": [
+      {
+        "type": "color",
+        "id": "brand_color_dark",
+        "default": "#14110F",
+        "label": "t:labels.brand_dark"
+      },
+      {
+        "type": "color",
+        "id": "brand_color_light",
+        "default": "#F7F4EF",
+        "label": "t:labels.brand_light"
+      },
+      {
+        "type": "color",
+        "id": "brand_color_cta",
+        "default": "#B85D19",
+        "label": "t:labels.brand_cta"
       }
     ]
   }

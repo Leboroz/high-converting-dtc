@@ -1,0 +1,88 @@
+{% comment %}
+  Announcement bar for value propositions.
+  Editable text, optional link, and color scheme in the Theme Editor.
+  Renders nothing when disabled so it is safe to leave in the template.
+{% endcomment %}
+
+{%- assign enabled = section.settings.announcement_enabled | default: true -%}
+{%- assign text = section.settings.announcement_text | default: "Freshly roasted to order • Free shipping on orders over $45 • Subscribe & save 15%" -%}
+{%- assign link = section.settings.announcement_link -%}
+{%- assign bg = section.settings.announcement_background_color | default: settings.brand_color_dark -%}
+{%- assign color = section.settings.announcement_text_color | default: "#FFFFFF" -%}
+
+{%- if enabled -%}
+  <div class="announcement-bar" role="region" aria-label="Store announcement" style="background-color: {{ bg }}; color: {{ color }};">
+    <div class="announcement-bar__inner">
+      {%- if link -%}
+        <a href="{{ link }}" class="announcement-bar__link" style="color: {{ color }};" aria-label="{{ text | escape }}">
+      {%- else -%}
+        <span class="announcement-bar__text">
+      {%- endif -%}
+        {{ text }}
+      {%- if link -%}</a>{%- else -%}</span>{%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+.announcement-bar {
+  width: 100%;
+  padding: 7px 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.announcement-bar__inner {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.announcement-bar__link {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-underline-position: under;
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.announcement-bar.name",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "announcement_enabled",
+      "label": "t:sections.announcement-bar.settings.enabled.label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "announcement_text",
+      "label": "t:sections.announcement-bar.settings.text.label",
+      "default": "Freshly roasted to order • Free shipping on orders over $45 • Subscribe & save 15%"
+    },
+    {
+      "type": "url",
+      "id": "announcement_link",
+      "label": "t:sections.announcement-bar.settings.link.label"
+    },
+    {
+      "type": "color",
+      "id": "announcement_background_color",
+      "label": "t:sections.announcement-bar.settings.background.label",
+      "default": "#14110F"
+    },
+    {
+      "type": "color",
+      "id": "announcement_text_color",
+      "label": "t:sections.announcement-bar.settings.text_color.label",
+      "default": "#FFFFFF"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.announcement-bar.presets.default.name",
+      "category": "t:sections.announcement-bar.presets.default.category"
+    }
+  ]
+}
+{% endschema %}
