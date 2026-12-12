@@ -78,6 +78,45 @@ Sections are made customizable by including a `{% schema %}` in the body. For mo
 
 Blocks are made customizable by including a `{% schema %}` in the body. For more information, refer to the [block schema documentation](https://shopify.dev/docs/storefronts/themes/architecture/blocks/theme-blocks/schema).
 
+## Coffee homepage sections
+
+This theme includes a conversion-focused homepage experience for a specialty coffee roaster brand. The `templates/index.json` template maps to eight modular sections, rendered in the following order:
+
+| # | Section | Purpose |
+|---|---------|---------|
+| 1 | `announcement-bar` | Rotating/static value-prop bar (free shipping, subscribe & save, etc.) |
+| 2 | `coffee-hero` | Editorial split hero with headline, subheadline, primary & secondary CTAs, social-proof badge |
+| 3 | `roast-pillars` | 3–4 column trust/metric bar (roasted within 48h, direct-trade 86+ SCA, custom grind, pause-anytime subscriptions) |
+| 4 | `featured-roasts` | Product grid with roast-level meter, tasting-note pills, price, and quick-add forms |
+| 5 | `brew-guide-tabs` | ARIA keyboard-navigable tabbed brew guides (Pour Over, Espresso, French Press, Cold Brew) with ratio tips |
+| 6 | `coffee-subscription` | Subscription value breakdown (15% off, free shipping, early access) with 3-step flow |
+| 7 | `social-proof-reviews` | Press logo strip + verified buyer review cards with star ratings |
+| 8 | `roaster-story` | Split editorial image-and-text brand story (sourcing, small-batch roasting, sustainability) |
+
+Every section includes a full `{% schema %}` block so headings, images, product pickers, colors, and toggles are editable in the Shopify Theme Customizer. Sections render clean SVG placeholders before merchant images or products are assigned.
+
+### Sections with blocks
+
+- **`roast-pillars`** — block type `pillar`: icon (bean/leaf/truck/clock), metric, title, text
+- **`featured-roasts`** — block type `product`: product picker, roast level (light/medium/dark), tasting notes, badge label, quick-add toggle
+- **`brew-guide-tabs`** — block type `brew_method`: title, method handle, ratio, time, description, featured product, CTA label
+- **`social-proof-reviews`** — block types `press` (logo image, alt text) and `review` (author, location, rating, text, bean, brew, avatar)
+
+### Theme settings
+
+New settings were added to `config/settings_schema.json`:
+
+- `type_display_font` — serif display font for headings (pairs with `type_primary_font` for body copy)
+- `brand_color_dark` — deep espresso/charcoal accent (`#14110F`)
+- `brand_color_light` — warm oat background (`#F7F4EF`)
+- `brand_color_cta` — roasted terracotta CTA accent (`#B85D19`)
+
+Brand color tokens are exposed as CSS custom properties in `snippets/css-variables.liquid` (`--color-brand-dark`, `--color-brand-light`, `--color-brand-cta`, etc.) and shared utility classes (`.btn`, `.font-serif`, `.font-sans`, `.pill`, `.roast-meter`, `.stars`) live in `assets/critical.css`.
+
+### Localization
+
+All schema labels use `t:` keys defined in `locales/en.default.schema.json` under the `sections.*` namespace, following the existing theme convention.
+
 ## Schemas
 
 When developing components defined by schema settings, we recommend these guidelines to simplify your code:
