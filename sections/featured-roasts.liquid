@@ -1,0 +1,266 @@
+{% comment %}
+  Featured roasts product grid.
+  Each block is a product pick with roast level, tasting notes, price and an
+  optional quick add-to-cart form. Falls back gracefully when no product is set.
+{% endcomment %}
+
+{%- assign heading = section.settings.roasts_heading | default: "Featured Roasts" -%}
+{%- assign subhead = section.settings.roasts_subhead | default: "Our signature coffees, roasted to order and ready to brew." -%}
+{%- assign view_all_label = section.settings.view_all_label | default: "View all coffees" -%}
+{%- assign view_all_link = section.settings.view_all_link | default: "/collections/all" -%}
+
+<section class="featured-roasts section--large" aria-labelledby="featured-roasts-heading">
+  <div class="section-header section-header--edge">
+    <h2 id="featured-roasts-heading" class="section-header__title font-serif section-header__title--dark">{{ heading }}</h2>
+    {%- if subhead -%}
+      <p class="section-header__desc">{{ subhead }}</p>
+    {%- endif -%}
+    {%- if view_all_link -%}
+      <a href="{{ view_all_link }}" class="btn btn--outline section-header__view-all" style="margin-top: 16px;">{{ view_all_label }}</a>
+    {%- endif -%}
+  </div>
+
+  <div class="featured-roasts__grid">
+    {%- for block in section.blocks -%}
+      {%- assign product = block.settings.product -%}
+      {%- assign roast_level = block.settings.roast_level | default: "medium" -%}
+      {%- assign tasting_notes = block.settings.tasting_notes | default: "" -%}
+      {%- assign badge = block.settings.label | default: "" -%}
+      {%- assign show_quick_add = block.settings.show_quick_add | default: false -%}
+      {%- if product -%}
+        {%- assign variant = product.selected_or_first_available_variant -%}
+        {%- assign price = variant.price | money -%}
+      {%- endif -%}
+
+      <div class="featured-roast-card">
+        {%- if badge -%}
+          <span class="pill featured-roast__badge">{{ badge }}</span>
+        {%- endif -%}
+        <div class="featured-roast__media" style="aspect-ratio: 1 / 1;">
+          {%- if product and product.featured_image -%}
+            {% render 'image',
+              image: product.featured_image,
+              class: 'featured-roast__image',
+              width: 600,
+              height: 600,
+              crop: 'center'
+            %}
+          {%- else -%}
+            <div class="featured-roast__placeholder" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 1h18v22H3V1z"></path><path d="M19 3h2v2h-2V3z"></path><circle cx="12" cy="13" r="3"></circle></svg>
+            </div>
+          {%- endif -%}
+        </div>
+        <div class="featured-roast__roast-meter">
+          {%- assign roast_levels = "light,medium,dark" | split: "," -%}
+          {%- for level in roast_levels -%}
+            {%- assign l = level | strip -%}
+            <span class="roast-meter__seg roast-meter__seg--{{ l }}{% if l == roast_level %} roast-meter__seg--active{% endif %}" title="{{ l | capitalize }}"></span>
+            {%- unless forloop.last -%}
+            {%- endunless -%}
+          {%- endfor -%}
+          <span class="roast-meter__label font-sans" style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(20,17,15,0.6);">{{ roast_level | capitalize }} roast</span>
+        </div>
+        {%- if tasting_notes -%}
+          <div class="featured-roast__notes">
+            {%- assign notes = tasting_notes | split: "," -%}
+            {%- for note in notes -%}
+              <span class="pill">{{ note | strip }}</span>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+        {%- if product -%}
+          <h3 class="featured-roast__title font-serif"><a href="{{ product.url }}" class="featured-roast__title-link">{{ product.title }}</a></h3>
+          <p class="featured-roast__price font-serif">{{ price }}</p>
+          <a href="{{ product.url }}" class="btn btn--outline featured-roast__cta" style="width: 100%; margin-top: auto;">View coffee</a>
+
+          {%- if show_quick_add -%}
+            {% form 'product', product %}
+              <input type="hidden" name="id" value="{{ variant.id }}">
+              <button type="submit" class="btn btn--primary featured-roast__add" style="width: 100%; margin-top: 10px;">Add to bag</button>
+            {% endform %}
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.featured-roasts__grid {
+  grid-column: 2;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(1, 1fr);
+}
+.featured-roast-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px;
+  border-radius: 22px;
+  border: 1px solid rgba(20, 17, 15, 0.08);
+  background-color: var(--color-background);
+}
+.featured-roast__media {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: var(--color-brand-light-alt);
+}
+.featured-roast__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.featured-roast__placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(20, 17, 15, 0.3);
+}
+.featured-roast__placeholder svg {
+  width: 26px;
+  height: 26px;
+  opacity: 0.5;
+}
+.featured-roast__badge {
+  align-self: flex-start;
+}
+.featured-roast__roast-meter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.featured-roast__notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.featured-roast__title {
+  font-size: 1.15rem;
+  line-height: 1.25;
+  margin: 0;
+}
+.featured-roast__title a {
+  text-decoration: none;
+  color: var(--color-brand-dark);
+}
+.featured-roast__title a:hover {
+  color: var(--color-brand-cta);
+}
+.featured-roast__price {
+  font-size: 1.1rem;
+  margin: 2px 0 0;
+  color: var(--color-brand-dark);
+}
+.featured-roast__cta,
+.featured-roast__add {
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .featured-roasts__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .featured-roasts__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+{% endstylesheet %}
+
+{% javascript %}
+(function () {
+  // Quick-add forms submit normally (no cart drawer JS in this theme).
+  // Progressive enhancement hook for future AJAX cart integration.
+})();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "t:sections.featured-roasts.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "roasts_heading",
+      "label": "t:sections.featured-roasts.settings.heading.label",
+      "default": "Featured Roasts"
+    },
+    {
+      "type": "text",
+      "id": "roasts_subhead",
+      "label": "t:sections.featured-roasts.settings.subhead.label",
+      "default": "Our signature coffees, roasted to order and ready to brew."
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "t:sections.featured-roasts.settings.view_all_label.label",
+      "default": "View all coffees"
+    },
+    {
+      "type": "url",
+      "id": "view_all_link",
+      "label": "t:sections.featured-roasts.settings.view_all_link.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "t:sections.featured-roasts.blocks.product.name",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "t:sections.featured-roasts.blocks.product.settings.product.label"
+        },
+        {
+          "type": "select",
+          "id": "roast_level",
+          "label": "t:sections.featured-roasts.blocks.product.settings.roast_level.label",
+          "options": [
+            { "value": "light", "label": "Light" },
+            { "value": "medium", "label": "Medium" },
+            { "value": "dark", "label": "Dark" }
+          ],
+          "default": "medium"
+        },
+        {
+          "type": "text",
+          "id": "tasting_notes",
+          "label": "t:sections.featured-roasts.blocks.product.settings.tasting_notes.label",
+          "default": "Blood Orange, Dark Chocolate, Honey"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.featured-roasts.blocks.product.settings.label.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_quick_add",
+          "label": "t:sections.featured-roasts.blocks.product.settings.show_quick_add.label",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Roasts",
+      "category": "Coffee homepage",
+      "blocks": [
+        { "type": "product", "settings": { "roast_level": "light", "tasting_notes": "Blood Orange, Jasmine, Honey", "label": "Bestseller", "show_quick_add": false } },
+        { "type": "product", "settings": { "roast_level": "medium", "tasting_notes": "Dark Chocolate, Caramel, Hazelnut", "label": "", "show_quick_add": false } },
+        { "type": "product", "settings": { "roast_level": "dark", "tasting_notes": "Molasses, Baking Spice, Smoke", "label": "Limited", "show_quick_add": false } },
+        { "type": "product", "settings": { "roast_level": "light", "tasting_notes": "Blueberry, Bergamot, Black Tea", "label": "Micro-lot", "show_quick_add": false } }
+      ]
+    }
+  ]
+}
+{% endschema %}

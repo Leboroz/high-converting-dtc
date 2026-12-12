@@ -115,3 +115,142 @@ body {
 .shopify-section > .full-width {
   grid-column: 1 / -1;
 }
+
+/** Brand typography utilities **/
+.font-serif {
+  font-family: var(--font-display--family);
+  letter-spacing: -0.02em;
+}
+.font-sans {
+  font-family: var(--font-primary--family);
+}
+
+/** Section padding scale **/
+.section {
+  padding: 56px 0;
+}
+.section--small {
+  padding: 32px 0;
+}
+.section--large {
+  padding: 80px 0;
+}
+
+/** Buttons **/
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: none;
+  border-radius: var(--style-border-radius-inputs);
+  font-family: var(--font-primary--family);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  padding: 0.875rem 1.5rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn--primary {
+  background-color: var(--color-brand-cta);
+  color: #FFFFFF;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.10) inset;
+}
+.btn--primary:hover {
+  background-color: var(--color-brand-cta-hover);
+}
+.btn--outline {
+  background-color: transparent;
+  color: var(--color-foreground);
+  border: 1px solid var(--color-foreground);
+}
+.btn--outline:hover {
+  background-color: var(--color-background);
+  box-shadow: 0 0 0 1px var(--color-foreground) inset;
+}
+
+/** Section heading block **/
+.section-header {
+  margin-bottom: 24px;
+  text-align: center;
+}
+.section-header--edge {
+  text-align: left;
+  margin-bottom: 32px;
+}
+.section-header__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-brand-cta);
+  margin-bottom: 8px;
+}
+.section-header__title {
+  font-family: var(--font-display--family);
+  font-size: clamp(1.75rem, 1.25rem + 2vw, 2.75rem);
+  line-height: 1.1;
+  margin: 0 0 10px;
+}
+.section-header__title--dark { color: var(--color-brand-dark); }
+.section-header__title--light { color: #FFFFFF; }
+.section-header__desc {
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 64ch;
+  margin: 0 auto;
+  color: var(--color-foreground);
+}
+
+/** Tasting note pills & roast indicators **/
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background-color: rgba(20, 17, 15, 0.08);
+  color: var(--color-brand-dark);
+}
+.roast-meter {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 6px;
+  border-radius: 3px;
+  background-color: rgba(20, 17, 15, 0.10);
+  overflow: hidden;
+  margin: 6px 0 2px;
+}
+.roast-meter__seg {
+  flex: 1;
+  height: 100%;
+}
+.roast-meter__seg--active {
+  background-color: var(--color-brand-dark);
+}
+
+/** Star rating **/
+.stars {
+  display: inline-flex;
+  gap: 2px;
+  font-size: 0.9rem;
+}
+.star {
+  width: 14px;
+  height: 14px;
+  fill: var(--color-brand-cta);
+}
+.star--empty { fill: rgba(20,17,15,0.25); }

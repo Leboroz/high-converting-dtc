@@ -4,15 +4,22 @@
   {{ settings.type_primary_font | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
   {{ settings.type_primary_font | font_modify: 'weight', 'bold' | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
   {{ settings.type_primary_font | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
+  {{ settings.type_display_font | font_face: font_display: 'swap' }}
 
   :root {
     --font-primary--family: {{ settings.type_primary_font.family }}, {{ settings.type_primary_font.fallback_families }};
     --font-primary--style: {{ settings.type_primary_font.style }};
     --font-primary--weight: {{ settings.type_primary_font.weight }};
+    --font-display--family: {{ settings.type_display_font.family | default: "Georgia" }}, {{ settings.type_display_font.fallback_families | default: "serif" }};
     --page-width: {{ settings.max_page_width }};
     --page-margin: {{ settings.min_page_margin }}px;
     --color-background: {{ settings.background_color }};
     --color-foreground: {{ settings.foreground_color }};
+    --color-brand-dark: {{ settings.brand_color_dark | default: "#14110F" }};
+    --color-brand-light: {{ settings.brand_color_light | default: "#F7F4EF" }};
+    --color-brand-light-alt: #EFECE6;
+    --color-brand-cta: {{ settings.brand_color_cta | default: "#B85D19" }};
+    --color-brand-cta-hover: #9C4800;
     --style-border-radius-inputs: {{ settings.input_corner_radius }}px;
   }
 {% endstyle %}

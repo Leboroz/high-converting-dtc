@@ -1,0 +1,320 @@
+{% comment %}
+  Subscription value breakdown: split comparison/value section with a
+  3-step visual breakdown and CTA. Explains the recurring roast club.
+{% endcomment %}
+
+{%- assign heading = section.settings.subscription_heading | default: "Join the Roast Club" -%}
+{%- assign subhead = section.settings.subscription_subhead | default: "Fresh specialty coffee on your schedule, with perks you can't get with one-off bags." -%}
+{%- assign discount = section.settings.subscription_discount | default: "15% off" -%}
+{%- assign shipping = section.settings.subscription_shipping | default: "Free shipping" -%}
+{%- assign access = section.settings.subscription_access | default: "Early access to micro-lots" -%}
+{%- assign cta_label = section.settings.subscription_cta_label | default: "Start a Subscription" -%}
+{%- assign cta_link = section.settings.subscription_cta_link | default: "/pages/subscription" -%}
+{%- assign color_scheme = section.settings.subscription_color_scheme | default: "light" -%}
+{%- assign image_position = section.settings.subscription_image_position | default: "right" -%}
+
+<section class="coffee-subscription coffee-subscription--{{ color_scheme }} section--large" aria-labelledby="subscription-heading">
+  <div class="coffee-subscription__wrap coffee-subscription__wrap--{{ image_position }}">
+    {%- if image_position == "left" -%}
+      <div class="coffee-subscription__media">
+        {%- if section.settings.subscription_image -%}
+          {% render 'image',
+            image: section.settings.subscription_image,
+            class: 'coffee-subscription__image',
+            width: 900,
+            height: 700,
+            crop: 'center'
+          %}
+        {%- else -%}
+          <div class="coffee-subscription__placeholder" aria-hidden="true">
+            <svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Subscription placeholder">
+              <rect width="600" height="400" fill="#EFECE6" />
+              <path d="M 120 260 Q 300 340 480 260" fill="none" stroke="#B85D19" stroke-width="16" stroke-linecap="round" />
+              <circle cx="240" cy="150" r="28" fill="#D8CEBF" />
+              <circle cx="360" cy="160" r="28" fill="#D8CEBF" />
+            </svg>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="coffee-subscription__content">
+      <div class="section-header section-header--edge">
+        <h2 id="subscription-heading" class="section-header__title font-serif">{{ heading }}</h2>
+        {%- if subhead -%}
+          <p class="section-header__desc">{{ subhead }}</p>
+        {%- endif -%}
+      </div>
+
+      <div class="subscription-value">
+        <div class="value-benefit">
+          <span class="value-benefit__big font-serif">Save {{ discount }}</span>
+          <span class="value-benefit__label font-sans">on every recurring bag</span>
+        </div>
+        <div class="value-benefit">
+          <span class="value-benefit__big font-serif">{{ shipping }}</span>
+          <span class="value-benefit__label font-sans">on club orders</span>
+        </div>
+        <div class="value-benefit">
+          <span class="value-benefit__big font-serif">{{ access }}</span>
+          <span class="value-benefit__label font-sans">before the general release</span>
+        </div>
+      </div>
+
+      <a href="{{ cta_link }}" class="btn btn--primary subscription__cta">{{ cta_label }}</a>
+
+      <div class="subscription-steps">
+        {%- assign steps = "Choose your beans|Set your frequency|Pause or cancel anytime" | split: "|" -%}
+        {%- assign step_desc = "Pick a single origin or let us curate for you.|Weekly, fortnightly or monthly deliveries.|No commitment — skip, swap or cancel in one click." | split: "|" -%}
+        {%- for i in (1..3) -%}
+          {%- assign step_title = steps[forloop.index0] -%}
+          {%- assign step_text = step_desc[forloop.index0] -%}
+          <div class="subscription-step">
+            <span class="subscription-step__number font-serif">{{ i }}</span>
+            <h3 class="subscription-step__title font-serif">{{ step_title }}</h3>
+            <p class="subscription-step__text font-sans">{{ step_text }}</p>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    {%- if image_position == "right" -%}
+      <div class="coffee-subscription__media">
+        {%- if section.settings.subscription_image -%}
+          {% render 'image',
+            image: section.settings.subscription_image,
+            class: 'coffee-subscription__image',
+            width: 900,
+            height: 700,
+            crop: 'center'
+          %}
+        {%- else -%}
+          <div class="coffee-subscription__placeholder" aria-hidden="true">
+            <svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Subscription placeholder">
+              <rect width="600" height="400" fill="#EFECE6" />
+              <path d="M 120 260 Q 300 340 480 260" fill="none" stroke="#B85D19" stroke-width="16" stroke-linecap="round" />
+              <circle cx="240" cy="150" r="28" fill="#D8CEBF" />
+              <circle cx="360" cy="160" r="28" fill="#D8CEBF" />
+            </svg>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.coffee-subscription {
+  color: var(--color-brand-dark);
+}
+.coffee-subscription--dark {
+  color: #FFFFFF;
+  background-color: var(--color-brand-dark);
+}
+.coffee-subscription--dark .section-header__title { color: #FFFFFF; }
+.coffee-subscription--dark .section-header__desc { color: rgba(255,255,255,0.85); }
+.coffee-subscription--dark .value-benefit__label,
+.coffee-subscription--dark .subscription-step__text { color: rgba(255,255,255,0.75); }
+.coffee-subscription--dark .btn--outline { color: #FFFFFF; border-color: #FFFFFF; }
+
+.coffee-subscription__wrap {
+  grid-column: 2;
+  display: grid;
+  gap: 40px;
+  grid-template-columns: 1fr;
+  align-items: center;
+}
+.coffee-subscription__media {
+  width: 100%;
+  border-radius: 28px;
+  overflow: hidden;
+  background-color: var(--color-brand-light-alt);
+}
+.coffee-subscription__image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.coffee-subscription__placeholder {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(20, 17, 15, 0.35);
+}
+.coffee-subscription__placeholder svg {
+  width: 34%;
+  height: auto;
+  opacity: 0.5;
+}
+
+.coffee-subscription__content {
+  grid-column: 2;
+}
+.subscription-value {
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  margin: 24px 0;
+  flex-wrap: wrap;
+}
+.value-benefit {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.value-benefit__big {
+  font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+  line-height: 1.1;
+  color: var(--color-brand-cta);
+}
+.value-benefit__label {
+  font-size: 0.9rem;
+  color: rgba(20, 17, 15, 0.7);
+}
+.coffee-subscription--dark .value-benefit__big { color: #F7D19A; }
+
+.subscription__cta {
+  width: auto;
+  margin: 10px 0 24px;
+}
+.subscription-steps {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.subscription-step {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1 1 160px;
+  min-width: 150px;
+}
+.subscription-step__number {
+  font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+  line-height: 1;
+  color: rgba(20, 17, 15, 0.10);
+}
+.coffee-subscription--dark .subscription-step__number { color: rgba(255,255,255,0.15); }
+.subscription-step__title {
+  font-size: 1rem;
+  margin: 0 0 4px;
+  color: var(--color-brand-dark);
+}
+.coffee-subscription--dark .subscription-step__title { color: #FFFFFF; }
+.subscription-step__text {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin: 0;
+  color: rgba(20, 17, 15, 0.65);
+}
+.coffee-subscription--dark .subscription-step__text { color: rgba(255,255,255,0.7); }
+
+@media (min-width: 768px) {
+  .coffee-subscription__wrap {
+    grid-template-columns: 1fr 560px;
+  }
+  .coffee-subscription__wrap.coffee-subscription__wrap--image-left .coffee-subscription__media {
+    grid-column: 1;
+  }
+  .coffee-subscription__wrap.coffee-subscription__wrap--image-left .coffee-subscription__content {
+    grid-column: 2;
+  }
+  .coffee-subscription__wrap.coffee-subscription__wrap--image-right .coffee-subscription__media {
+    grid-column: 2;
+  }
+  .coffee-subscription__wrap.coffee-subscription__wrap--image-right .coffee-subscription__content {
+    grid-column: 1;
+  }
+  .subscription-value {
+    flex-wrap: nowrap;
+  }
+}
+{% endstylesheet %}
+
+{% javascript %}
+(function () {
+  // Presentational only; no JS required.
+})();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "t:sections.coffee-subscription.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subscription_heading",
+      "label": "t:sections.coffee-subscription.settings.heading.label",
+      "default": "Join the Roast Club"
+    },
+    {
+      "type": "text",
+      "id": "subscription_subhead",
+      "label": "t:sections.coffee-subscription.settings.subhead.label",
+      "default": "Fresh specialty coffee on your schedule, with perks you can't get with one-off bags."
+    },
+    {
+      "type": "text",
+      "id": "subscription_discount",
+      "label": "t:sections.coffee-subscription.settings.discount.label",
+      "default": "15% off"
+    },
+    {
+      "type": "text",
+      "id": "subscription_shipping",
+      "label": "t:sections.coffee-subscription.settings.shipping.label",
+      "default": "Free shipping"
+    },
+    {
+      "type": "text",
+      "id": "subscription_access",
+      "label": "t:sections.coffee-subscription.settings.access.label",
+      "default": "Early access to micro-lots"
+    },
+    {
+      "type": "text",
+      "id": "subscription_cta_label",
+      "label": "t:sections.coffee-subscription.settings.cta_label.label",
+      "default": "Start a Subscription"
+    },
+    {
+      "type": "url",
+      "id": "subscription_cta_link",
+      "label": "t:sections.coffee-subscription.settings.cta_link.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "subscription_image",
+      "label": "t:sections.coffee-subscription.settings.image.label"
+    },
+    {
+      "type": "select",
+      "id": "subscription_image_position",
+      "label": "t:sections.coffee-subscription.settings.image_position.label",
+      "options": [
+        { "value": "right", "label": "Right" },
+        { "value": "left", "label": "Left" }
+      ],
+      "default": "right"
+    },
+    {
+      "type": "select",
+      "id": "subscription_color_scheme",
+      "label": "t:sections.coffee-subscription.settings.color_scheme.label",
+      "options": [
+        { "value": "light", "label": "Light (oat background)" },
+        { "value": "dark", "label": "Dark (espresso background)" }
+      ],
+      "default": "light"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Coffee Subscription",
+      "category": "Coffee homepage"
+    }
+  ]
+}
+{% endschema %}

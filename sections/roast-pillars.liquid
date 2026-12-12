@@ -1,0 +1,173 @@
+{% comment %}
+  Trust & roast freshness strip: 3-4 column icon/metric bar.
+  Merchants add/remove pillars via blocks; each pillar has an icon, optional
+  metric, title and description. Inline SVG icons keep it placeholder-resilient.
+{% endcomment %}
+
+{%- assign heading = section.settings.pillars_heading | default: "" -%}
+
+<section class="roast-pillars section">
+  {%- if heading -%}
+    <div class="section-header section-header--edge" id="roast-pillars-heading">
+      <h2 class="section-header__title font-serif section-header__title--dark">{{ heading }}</h2>
+    </div>
+  {%- endif -%}
+
+  <div class="roast-pillars__grid" aria-labelledby="roast-pillars-heading">
+    {%- for block in section.blocks -%}
+      {%- assign icon = block.settings.icon | default: "bean" -%}
+      {%- assign metric = block.settings.metric | default: "" -%}
+      {%- assign title = block.settings.title | default: "Pillar title" -%}
+      {%- assign text = block.settings.text | default: "Pillar description goes here." -%}
+      <div class="roast-pillar roast-pillar--icon-{{ icon }}">
+        <div class="roast-pillar__icon" aria-hidden="true">
+          {%- case icon -%}
+            {%- when "bean" -%}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3a5 5 0 0 0-5 5 5 5 0 0 0-5 5h2a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3h2a5 5 0 0 0 5-5 5 5 0 0 0-5-5z"></path></svg>
+            {%- when "leaf" -%}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v6c0 5.61-4.282 11-9 11-4.718 0-9-5.39-9-11V3a6.006 6.006 0 0 1 10.748 2.212"></path></svg>
+            {%- when "truck" -%}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><circle cx="6" cy="21" r="2"></circle><circle cx="17" cy="21" r="2"></circle><path d="M16 17h6v-4h-6z"></path></svg>
+            {%- when "clock" -%}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 18 16 14"></polyline></svg>
+            {%- else -%}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle></svg>
+          {%- endcase -%}
+        </div>
+        {%- if metric -%}
+          <span class="roast-pillar__metric font-serif">{{ metric }}</span>
+        {%- endif -%}
+        <h3 class="roast-pillar__title font-serif">{{ title }}</h3>
+        <p class="roast-pillar__text font-sans">{{ text }}</p>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.roast-pillars__grid {
+  grid-column: 2;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(1, 1fr);
+}
+.roast-pillar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  border-radius: 20px;
+  border: 1px solid rgba(20, 17, 15, 0.08);
+  background-color: var(--color-background);
+}
+.roast-pillar__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: var(--color-brand-light);
+  color: var(--color-brand-cta);
+}
+.roast-pillar__icon svg {
+  width: 20px;
+  height: 20px;
+}
+.roast-pillar__metric {
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  line-height: 1.1;
+  color: var(--color-brand-dark);
+}
+.roast-pillar__title {
+  font-size: 1.1rem;
+  line-height: 1.25;
+  margin: 0;
+  color: var(--color-brand-dark);
+}
+.roast-pillar__text {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  margin: 0;
+  color: rgba(20, 17, 15, 0.7);
+}
+
+@media (min-width: 640px) {
+  .roast-pillars__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .roast-pillars__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+{% endstylesheet %}
+
+{% javascript %}
+(function () {
+  // Purely presentational; no JS required.
+})();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "t:sections.roast-pillars.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "pillars_heading",
+      "label": "t:sections.roast-pillars.settings.heading.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pillar",
+      "name": "t:sections.roast-pillars.blocks.pillar.name",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "t:sections.roast-pillars.blocks.pillar.settings.icon.label",
+          "options": [
+            { "value": "bean", "label": "Coffee bean" },
+            { "value": "leaf", "label": "Leaf / direct trade" },
+            { "value": "truck", "label": "Truck / shipping" },
+            { "value": "clock", "label": "Clock / freshness" }
+          ],
+          "default": "bean"
+        },
+        {
+          "type": "text",
+          "id": "metric",
+          "label": "t:sections.roast-pillars.blocks.pillar.settings.metric.label"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.roast-pillars.blocks.pillar.settings.title.label",
+          "default": "Pillar title"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.roast-pillars.blocks.pillar.settings.text.label",
+          "default": "Pillar description goes here."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Roast Pillars",
+      "category": "Coffee homepage",
+      "blocks": [
+        { "type": "pillar", "settings": { "icon": "bean", "metric": "48h", "title": "Roasted within 48h of shipping", "text": "Every bag is roasted to order and ships within two days of the roast cycle." } },
+        { "type": "pillar", "settings": { "icon": "leaf", "title": "Direct-trade, 86+ SCA", "text": "Specialty-grade beans sourced directly from farms we know and trust." } },
+        { "type": "pillar", "settings": { "icon": "truck", "title": "Whole bean or custom grind", "text": "Choose whole bean or have us grind to your exact brew method." } },
+        { "type": "pillar", "settings": { "icon": "clock", "title": "Pause-anytime subscriptions", "text": "Flexible recurring deliveries you can skip or cancel at any time." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

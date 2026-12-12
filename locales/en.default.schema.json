@@ -22,7 +22,9 @@
     "page": "Page",
     "password": "Password",
     "primary": "Primary",
+    "display": "Display (headings)",
     "product": "Product",
+    "coffee_brand": "Coffee brand colors",
     "row": "Row",
     "search": "Search",
     "secondary": "Secondary",
@@ -47,7 +49,316 @@
     "page_width": "Page width",
     "show_payment_icons": "Show payment icons",
     "text_style": "Text style",
-    "text": "Text"
+    "text": "Text",
+    "brand_dark": "Deep espresso",
+    "brand_light": "Warm oat background",
+    "brand_cta": "Roasted terracotta CTA"
+  },
+  "sections": {
+    "announcement-bar": {
+      "name": {
+        "label": "Announcement bar"
+      },
+      "settings": {
+        "enabled": {
+          "label": "Show announcement bar"
+        },
+        "text": {
+          "label": "Announcement text"
+        },
+        "link": {
+          "label": "Link (optional)"
+        },
+        "background": {
+          "label": "Background color"
+        },
+        "text_color": {
+          "label": "Text color"
+        }
+      },
+      "presets": {
+        "default": {
+          "name": {
+            "label": "Announcement bar"
+          },
+          "category": {
+            "label": "Coffee homepage"
+          }
+        }
+      }
+    },
+    "coffee-hero": {
+      "name": {
+        "label": "Coffee hero"
+      },
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "subhead": {
+          "label": "Subheadline"
+        },
+        "primary_cta_label": {
+          "label": "Primary CTA label"
+        },
+        "primary_cta_link": {
+          "label": "Primary CTA link"
+        },
+        "secondary_cta_label": {
+          "label": "Secondary CTA label"
+        },
+        "secondary_cta_link": {
+          "label": "Secondary CTA link"
+        },
+        "social_proof": {
+          "label": "Social proof badge text"
+        },
+        "image": {
+          "label": "Hero image"
+        },
+        "image_position": {
+          "label": "Image position"
+        },
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      }
+    },
+    "roast-pillars": {
+      "name": {
+        "label": "Roast pillars"
+      },
+      "settings": {
+        "heading": {
+          "label": "Section heading"
+        }
+      },
+      "blocks": {
+        "pillar": {
+          "name": {
+            "label": "Pillar"
+          },
+          "settings": {
+            "title": {
+              "label": "Title"
+            },
+            "icon": {
+              "label": "Icon"
+            },
+            "metric": {
+              "label": "Metric / time (e.g. 48h)"
+            },
+            "text": {
+              "label": "Description"
+            }
+          }
+        }
+      }
+    },
+    "featured-roasts": {
+      "name": {
+        "label": "Featured roasts"
+      },
+      "settings": {
+        "heading": {
+          "label": "Section heading"
+        },
+        "subhead": {
+          "label": "Subheadline"
+        },
+        "view_all_label": {
+          "label": "View all label"
+        },
+        "view_all_link": {
+          "label": "View all link"
+        }
+      },
+      "blocks": {
+        "product": {
+          "name": {
+            "label": "Featured product"
+          },
+          "settings": {
+            "product": {
+              "label": "Product"
+            },
+            "roast_level": {
+              "label": "Roast level"
+            },
+            "tasting_notes": {
+              "label": "Tasting notes"
+            },
+            "label": {
+              "label": "Badge label"
+            },
+            "show_quick_add": {
+              "label": "Show quick add to cart"
+            }
+          }
+        }
+      }
+    },
+    "brew-guide-tabs": {
+      "name": {
+        "label": "Brew guide tabs"
+      },
+      "settings": {
+        "heading": {
+          "label": "Section heading"
+        }
+      },
+      "blocks": {
+        "brew_method": {
+          "name": {
+            "label": "Brew method"
+          },
+          "settings": {
+            "title": {
+              "label": "Method title"
+            },
+            "ratio": {
+              "label": "Brew ratio"
+            },
+            "time": {
+              "label": "Brew time"
+            },
+            "description": {
+              "label": "Description"
+            },
+            "featured_product": {
+              "label": "Featured product"
+            },
+            "cta_label": {
+              "label": "CTA label"
+            }
+          }
+        }
+      }
+    },
+    "coffee-subscription": {
+      "name": {
+        "label": "Coffee subscription"
+      },
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "subhead": {
+          "label": "Subheadline"
+        },
+        "discount": {
+          "label": "Subscription discount"
+        },
+        "shipping": {
+          "label": "Shipping benefit"
+        },
+        "access": {
+          "label": "Early access benefit"
+        },
+        "cta_label": {
+          "label": "CTA label"
+        },
+        "cta_link": {
+          "label": "CTA link"
+        },
+        "image": {
+          "label": "Image"
+        },
+        "image_position": {
+          "label": "Image position"
+        },
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      }
+    },
+    "social-proof-reviews": {
+      "name": {
+        "label": "Social proof & reviews"
+      },
+      "settings": {
+        "heading": {
+          "label": "Section heading"
+        },
+        "press_heading": {
+          "label": "Press heading"
+        }
+      },
+      "blocks": {
+        "press": {
+          "name": {
+            "label": "Press logo"
+          },
+          "settings": {
+            "logo_image": {
+              "label": "Logo image"
+            },
+            "logo_alt": {
+              "label": "Logo alt text"
+            }
+          }
+        },
+        "review": {
+          "name": {
+            "label": "Review"
+          },
+          "settings": {
+            "author": {
+              "label": "Author"
+            },
+            "location": {
+              "label": "Location"
+            },
+            "rating": {
+              "label": "Rating (1-5)"
+            },
+            "text": {
+              "label": "Review text"
+            },
+            "bean": {
+              "label": "Coffee bean mentioned"
+            },
+            "brew": {
+              "label": "Brew method mentioned"
+            },
+            "avatar": {
+              "label": "Avatar image"
+            }
+          }
+        }
+      }
+    },
+    "roaster-story": {
+      "name": {
+        "label": "Roaster story"
+      },
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "subhead": {
+          "label": "Subheadline"
+        },
+        "body": {
+          "label": "Body copy"
+        },
+        "image": {
+          "label": "Image"
+        },
+        "image_position": {
+          "label": "Image position"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_link": {
+          "label": "Button link"
+        },
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      }
+    }
   },
   "options": {
     "alignment": {
@@ -71,6 +382,6 @@
       "title": "Title",
       "subtitle": "Subtitle",
       "normal": "Normal text"
-    },
+    }
   }
 }
